@@ -69,7 +69,7 @@ export function Starfield() {
                     x: Math.random() * canvas.width - canvas.width / 2,
                     y: Math.random() * canvas.height - canvas.height / 2,
                     z: Math.random() * 2 + 0.5, // Depth factor
-                    radius: Math.random() * 2.0 + 1.0, // Much larger: 1.0 to 3.0
+                    radius: Math.random() * 1.2 + 0.8, // Reduced size: 0.8 to 2.0
                     baseOpacity: Math.random() * 0.3 + 0.7, // High opacity: 0.7 to 1.0
                     opacity: 0, // Will be set in animate
                     twinkleSpeed: Math.random() * 0.05 + 0.01,
@@ -112,13 +112,13 @@ export function Starfield() {
             // Clear canvas with gradient
             if (dark) {
                 const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(canvas.width, canvas.height))
-                gradient.addColorStop(0, '#0f172a') // Slate 900
-                gradient.addColorStop(1, '#020617') // Slate 950
+                gradient.addColorStop(0, '#020617') // Slate 950 (darker center)
+                gradient.addColorStop(1, '#000000') // Pure black edges
                 ctx.fillStyle = gradient
             } else {
                 const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(canvas.width, canvas.height))
-                gradient.addColorStop(0, '#f8fafc') // Slate 50
-                gradient.addColorStop(1, '#e2e8f0') // Slate 200
+                gradient.addColorStop(0, '#f1f5f9') // Slate 100
+                gradient.addColorStop(1, '#cbd5e1') // Slate 300 (darker edges)
                 ctx.fillStyle = gradient
             }
             ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -157,14 +157,14 @@ export function Starfield() {
                         ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`
                         // Add glow for larger stars
                         if (star.radius > 1.5) {
-                            ctx.shadowBlur = 6
-                            ctx.shadowColor = `rgba(255, 255, 255, ${star.opacity * 0.6})`
+                            ctx.shadowBlur = 4
+                            ctx.shadowColor = `rgba(255, 255, 255, ${star.opacity * 0.5})`
                         } else {
                             ctx.shadowBlur = 0
                         }
                     } else {
                         // Darker color for light mode visibility
-                        ctx.fillStyle = `rgba(30, 41, 59, ${star.opacity})` // Slate 800
+                        ctx.fillStyle = `rgba(15, 23, 42, ${star.opacity})` // Slate 900
                         ctx.shadowBlur = 0
                     }
                     ctx.fill()
