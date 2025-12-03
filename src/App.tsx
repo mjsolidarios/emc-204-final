@@ -1,3 +1,4 @@
+import { Starfield } from "@/components/Starfield"
 import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { Overview } from "@/components/Overview"
@@ -11,11 +12,7 @@ import { Footer } from "@/components/Footer"
 function App() {
   return (
     <>
-      <div
-        className="fixed inset-0 -z-10 h-full w-full bg-cover bg-center"
-        style={{ backgroundImage: "url('/pexels-johnaledia-3698534.jpg')" }}
-      />
-      <div className="fixed inset-0 -z-10 h-full w-full bg-black/30 dark:bg-black/50" />
+      <Starfield />
       <div className="min-h-screen bg-background font-sans antialiased">
         <Header />
         <main>
