@@ -1,4 +1,5 @@
 import { Starfield } from "@/components/Starfield"
+import { Aurora } from "@/components/Aurora"
 import { Header } from "@/components/Header"
 import { Hero } from "@/components/Hero"
 import { Overview } from "@/components/Overview"
@@ -13,6 +14,7 @@ function App() {
   return (
     <>
       <Starfield />
+      <Aurora />
       <div className="min-h-screen bg-background font-sans antialiased">
         <Header />
         <main>
